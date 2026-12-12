@@ -1,0 +1,676 @@
+@font-face {
+  font-family: Geologica;
+  src: url(../fonts/geologica-latin.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Geologica;
+  src: url(../fonts/geologica-cyrillic.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+2116;
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(../fonts/manrope-latin.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Manrope;
+  src: url(../fonts/manrope-cyrillic.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+2116;
+  font-display: swap;
+}
+:root {
+  --pad: 4.166667vw;
+  --display: Geologica, Arial, sans-serif;
+  font-family: Manrope, Arial, sans-serif;
+  color: var(--ink);
+}
+h1,
+h2,
+h3,
+.stats strong,
+.detail,
+.marquee-group {
+  font-family: var(--display);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+.wordmark,
+.wordmark span {
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+.header-inner,
+.intro {
+  padding-top: 1.875vw;
+}
+.header-bars {
+  height: 7.29vw;
+}
+.nav-row {
+  height: 5.28vw;
+  grid-template-columns: 29.4% 1fr;
+}
+.nav-row nav {
+  font-size: max(10px, 0.764vw);
+}
+.nav-row nav a {
+  gap: 0.8vw;
+}
+.barcode {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0 1.41%,
+    transparent 1.41% 4.22%,
+    var(--accent) 4.22% 4.93%,
+    transparent 4.93% 5.63%,
+    var(--accent) 5.63% 6.33%,
+    transparent 6.33% 7.74%,
+    var(--accent) 7.74% 8.45%,
+    transparent 8.45% 10.56%,
+    var(--accent) 10.56% 13.37%,
+    transparent 13.37% 14.08%,
+    var(--accent) 14.08% 14.78%,
+    transparent 14.78% 15.49%,
+    var(--accent) 15.49% 16.19%,
+    transparent 16.19% 17.6%,
+    var(--accent) 17.6% 18.3%,
+    transparent 18.3% 19.71%,
+    var(--accent) 19.71% 22.52%,
+    transparent 22.52% 23.23%,
+    var(--accent) 23.23% 23.93%,
+    transparent 23.93% 25.34%,
+    var(--accent) 25.34% 28.15%,
+    transparent 28.15% 28.86%,
+    var(--accent) 28.86% 29.56%,
+    transparent 29.56% 30.97%,
+    var(--accent) 30.97% 31.68%,
+    transparent 31.68% 33.08%,
+    var(--accent) 33.08% 34.49%,
+    transparent 34.49% 37.31%,
+    var(--accent) 37.31% 38.01%,
+    transparent 38.01% 38.72%,
+    var(--accent) 38.72% 40.12%,
+    transparent 40.12% 40.83%,
+    var(--accent) 40.83% 42.24%,
+    transparent 42.24% 43.64%,
+    var(--accent) 43.64% 45.05%,
+    transparent 45.05% 46.46%,
+    var(--accent) 46.46% 47.16%,
+    transparent 47.16% 49.98%,
+    var(--accent) 49.98% 52.79%,
+    transparent 52.79% 53.5%,
+    var(--accent) 53.5% 54.2%,
+    transparent 54.2% 54.9%,
+    var(--accent) 54.9% 55.61%,
+    transparent 55.61% 56.31%,
+    var(--accent) 56.31% 57.72%,
+    transparent 57.72% 60.54%,
+    var(--accent) 60.54% 61.24%,
+    transparent 61.24% 62.65%,
+    var(--accent) 62.65% 64.06%,
+    transparent 64.06% 64.76%,
+    var(--accent) 64.76% 66.17%,
+    transparent 66.17% 67.57%,
+    var(--accent) 67.57% 68.98%,
+    transparent 68.98% 70.39%,
+    var(--accent) 70.39% 71.8%,
+    transparent 71.8% 72.5%,
+    var(--accent) 72.5% 75.32%,
+    transparent 75.32% 76.02%,
+    var(--accent) 76.02% 77.43%,
+    transparent 77.43% 78.13%,
+    var(--accent) 78.13% 78.84%,
+    transparent 78.84% 79.54%,
+    var(--accent) 79.54% 80.95%,
+    transparent 80.95% 82.36%,
+    var(--accent) 82.36% 83.06%,
+    transparent 83.06% 85.88%,
+    var(--accent) 85.88% 86.58%,
+    transparent 86.58% 87.99%,
+    var(--accent) 87.99% 88.69%,
+    transparent 88.69% 90.1%,
+    var(--accent) 90.1% 92.91%,
+    transparent 92.91% 93.62%,
+    var(--accent) 93.62% 94.32%,
+    transparent 94.32% 96.43%,
+    var(--accent) 96.43% 99.25%,
+    transparent 99.25% 99.3%,
+    var(--accent) 99.3%
+  );
+}
+.hero {
+  min-height: 53vw;
+  height: 100svh;
+}
+.hero-inner {
+  --offset: 31.45833vw;
+}
+.hero h1,
+.hero-intro {
+  left: var(--offset);
+}
+.hero h1 {
+  font-size: 5.416667vw;
+  letter-spacing: -0.04em;
+  bottom: 7.9861vw;
+}
+.line {
+  display: block;
+}
+.hero-intro {
+  top: auto;
+  bottom: 31.875vw;
+  width: 23.333vw;
+  min-height: 3.53vw;
+  max-width: none;
+  font-size: max(12px, 0.97222vw);
+  line-height: 1.21;
+}
+.hero-arrow {
+  top: auto;
+  bottom: 31.875vw;
+  width: 3.4722vw;
+  display: flex;
+}
+.hero-scroll {
+  bottom: 7.9861vw;
+  width: 4.722vw;
+  height: 4.722vw;
+}
+.hero-scroll svg {
+  width: 35%;
+}
+.brand-strip {
+  position: relative;
+  isolation: isolate;
+  padding: 4.5vw 0 0;
+  height: 25.35vw;
+  z-index: 1;
+  background: linear-gradient(182deg, var(--ink) 0 16%, transparent 16%);
+}
+.brand-strip:before {
+  content: "";
+  position: absolute;
+  inset: 2vw -2vw 6vw;
+  background: white;
+  transform: rotate(2deg);
+  z-index: -1;
+}
+.brand-strip p {
+  margin: 1.7vw 0 0 4.58vw;
+  font-size: max(13px, 1.1vw);
+  width: 29vw;
+  color: #333;
+}
+.brand-down {
+  position: absolute;
+  right: 4.58vw;
+  top: 6vw;
+  font-size: 2vw;
+}
+.marquee {
+  position: absolute;
+  top: 12vw;
+  left: -2%;
+  right: -2%;
+  background: var(--accent);
+  transform: rotate(-2.5deg);
+  padding: 3.45vw 0;
+  mask-image: none;
+}
+.marquee-group {
+  gap: 10vw;
+  padding-right: 10vw;
+}
+.marquee-group span {
+  font-size: 2.15vw;
+  white-space: nowrap;
+}
+.detail {
+  display: inline-block;
+  border: 1px solid;
+  border-radius: 5em;
+  padding: 1em 1.6em;
+  margin-top: 2em;
+}
+.detail:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+.section {
+  padding-block: 11.45vw;
+}
+.section-main h2,
+.collab h2,
+.project-heading h2,
+.manufacturers h2,
+.contact h2 {
+  font-size: 4.58vw;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.section-main h2 span,
+.project-heading h2 span,
+.collab h2 em {
+  color: inherit;
+  background: linear-gradient(
+    transparent 18%,
+    var(--accent) 18% 95%,
+    transparent 95%
+  );
+  box-decoration-break: clone;
+}
+.collab h2 em {
+  background: white;
+  border-radius: 1em;
+  padding-inline: 0.25em;
+}
+.principles {
+  padding-bottom: 8vw;
+  gap: 0;
+}
+.principle,
+.principle:nth-child(n) {
+  border-radius: 0;
+  background-color: var(--ink);
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: white;
+}
+.principle:first-child {
+  border-radius: 3vw 0 0 3vw;
+}
+.principle:last-child {
+  border-radius: 0 3vw 3vw 0;
+}
+.principle > span {
+  color: var(--accent);
+}
+.collab {
+  border-radius: 4.17vw 4.17vw 0 0;
+  padding-block: 15vw 21vw;
+}
+.services {
+  position: relative;
+  background: var(--ink);
+  color: white;
+  border-radius: 4.17vw 4.17vw 0 0;
+  margin-top: -10.35vw;
+}
+.services .section-main h2 span {
+  background: none;
+  color: var(--accent);
+}
+.service-item:is(details) {
+  display: block;
+  padding: 0;
+}
+.service-item summary {
+  display: grid;
+  grid-template-columns: 3em 1fr auto;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+  padding: 1.6em 0;
+}
+.service-item summary:after {
+  content: "+";
+  color: var(--accent);
+  font-size: 1.6em;
+}
+.service-item[open] summary:after {
+  content: "−";
+}
+.service-item:is(details) p {
+  color: #eee;
+  margin: 0 0 2em 3.2em;
+  max-width: 38em;
+}
+.projects {
+  background: white;
+}
+.project-heading {
+  margin: 5vw 0;
+}
+.projects .project-grid {
+  display: flex;
+  justify-content: flex-end;
+}
+.projects .project-card {
+  width: 65%;
+  display: flex;
+  align-items: flex-start;
+}
+.projects .project-visual,
+.projects .project-copy {
+  width: 49%;
+  border-radius: 50vw;
+  border: 1px solid;
+  min-height: 40vw;
+  flex: none;
+}
+.projects .project-copy {
+  background: white;
+  z-index: 1;
+  margin: 9vw 0 0 -4%;
+  padding: 9vw 2vw 6vw;
+  text-align: center;
+}
+.projects .detail {
+  display: table;
+  margin: 2em auto 0;
+}
+.manufacturers {
+  background: var(--accent);
+  color: var(--ink);
+  border-radius: 4vw 4vw 0 0;
+}
+.manufacturers :is(.light, h2 em, p) {
+  color: inherit;
+}
+.manufacturers h2 em {
+  font-style: normal;
+}
+.documents {
+  background: var(--ink);
+  color: white;
+}
+.documents h2 span {
+  background: none;
+  color: var(--accent);
+}
+.documents p {
+  color: #ddd;
+}
+.contact {
+  border-radius: 0;
+}
+.contact-grid {
+  background: #fff;
+  border-radius: 50%;
+  width: min(76vw, 1200px);
+  margin: auto;
+  display: block;
+  padding: 8vw 0;
+  text-align: center;
+}
+.contact-grid > div,
+.contact-grid form {
+  width: min(34vw, 540px);
+  margin: auto;
+}
+.contact-grid .section-label {
+  display: none;
+}
+.contact h2 {
+  font-size: 3vw;
+  margin: 0;
+}
+.contact-grid > div > p {
+  margin: 1em auto;
+}
+.contact-details {
+  margin-top: 2em;
+  font-size: 15px;
+  gap: 6px;
+}
+.contact form {
+  padding-top: 2em;
+  text-align: left;
+}
+.contact form label {
+  margin: 0 0 0.8em;
+  padding: 1em 1.5em;
+  border-radius: 1.2em;
+  background: #f5f5f5;
+}
+.contact :is(input, textarea) {
+  padding: 0.25em 0;
+  border: none;
+  font-size: 16px;
+}
+.contact button {
+  width: 100%;
+  min-width: 0;
+  gap: 10px;
+}
+.footer {
+  background: var(--accent);
+  color: var(--ink);
+  padding: 3vw 0;
+}
+.footer nav {
+  flex-wrap: wrap;
+  gap: 1em;
+}
+.catalog-hero {
+  min-height: max(52vw, 85svh);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  padding-bottom: 7vw;
+}
+.catalog-hero h1 {
+  font-size: 6vw;
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  width: 70%;
+  margin: 0;
+}
+.catalog-hero h1::first-line {
+  color: var(--accent);
+}
+.catalog .service-item {
+  grid-template-columns: 5% 40% 1fr;
+}
+.catalog .project-card:nth-child(even) {
+  transform: translateY(6vw);
+}
+.catalog .project-grid {
+  padding-bottom: 6vw;
+}
+@media (max-width: 767.98px) {
+  :root {
+    --pad: 6.66667vw;
+  }
+  .header-inner,
+  .intro {
+    padding-top: 5.333vw;
+  }
+  .header-bars {
+    height: 15.52vw;
+  }
+  .nav-row {
+    height: 16vw;
+    border: none;
+  }
+  .wordmark {
+    font-size: 5.3vw;
+  }
+  .menu-toggle {
+    width: 12.5vw;
+    height: 2.7vw;
+    min-height: 10px;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(calc(max(5px, 1.35vw) - 0.5px)) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(calc(0.5px - max(5px, 1.35vw))) rotate(-45deg);
+  }
+  .nav-row nav,
+  .header.scrolled .nav-row nav {
+    height: auto;
+    min-height: 0;
+    width: 64vw;
+    min-width: 0;
+    padding: 53.33vw 5.33vw 6vw;
+    gap: 5.33vw;
+    font-size: 3.5vw;
+  }
+  .hero {
+    height: auto;
+    min-height: calc(100svh - 2vw);
+  }
+  .hero-inner {
+    height: auto;
+    padding-block: 67.2vw 19vw;
+  }
+  .hero-intro,
+  .hero h1 {
+    position: static;
+    width: 100%;
+  }
+  .hero-intro {
+    min-height: 0;
+    width: 72vw;
+    font-size: 3.733vw;
+    margin-bottom: 4vw;
+  }
+  .hero h1 {
+    font-size: 13.86667vw;
+    line-height: 0.92;
+  }
+  .break:before {
+    content: "-\A";
+    white-space: pre;
+  }
+  .hero-arrow,
+  .hero-scroll {
+    display: none;
+  }
+  .brand-strip {
+    height: 80.8vw;
+    padding-top: 13vw;
+  }
+  .brand-strip p {
+    width: 66vw;
+    font-size: 3.73vw;
+    margin-left: var(--pad);
+  }
+  .brand-down {
+    font-size: 7vw;
+    top: 14vw;
+  }
+  .marquee {
+    top: 41vw;
+    padding: 9vw 0;
+  }
+  .marquee-group span {
+    font-size: 5vw;
+  }
+  .section,
+  .collab {
+    padding-block: 18vw;
+  }
+  .section-label {
+    margin-bottom: 10vw;
+  }
+  .section-main h2,
+  .collab h2,
+  .project-heading h2,
+  .manufacturers h2,
+  .contact h2 {
+    font-size: 8.95vw;
+  }
+  .section-main h2,
+  .collab h2,
+  .project-heading h2 {
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+  .principle:nth-child(n) {
+    min-height: 0;
+    padding: 7vw;
+    border-radius: 0;
+  }
+  .principle h3 {
+    margin: 5vw 0 0;
+  }
+  .principle h3 br {
+    display: none;
+  }
+  .principle:first-child {
+    border-radius: 0 7vw 0 0;
+  }
+  .principle:last-child {
+    border-radius: 0 0 0 7vw;
+  }
+  .collab {
+    border-radius: 8vw 8vw 0 0;
+  }
+  .services {
+    margin: 0;
+    border-radius: 0;
+  }
+  .service-item summary {
+    grid-template-columns: 2em 1fr auto;
+    gap: 6px;
+  }
+  .service-item h3 {
+    font-size: 5.1vw;
+  }
+  .project-heading {
+    margin-top: 0;
+  }
+  .projects .project-card {
+    width: 100%;
+  }
+  .projects .project-visual {
+    width: 62%;
+    min-height: 90vw;
+  }
+  .projects .project-copy {
+    width: 72%;
+    margin: 24vw 0 0 -34%;
+    padding: 23vw 4vw 22vw;
+  }
+  .project-copy h3 {
+    font-size: 5.2vw;
+  }
+  .projects .project-copy p {
+    font-size: 3.55vw;
+  }
+  .contact-grid,
+  .contact-grid > div,
+  .contact-grid form {
+    width: 100%;
+    background: none;
+  }
+  .contact-grid {
+    padding: 0 var(--pad);
+  }
+  .contact-grid form {
+    padding-top: 10vw;
+  }
+  .contact-grid > div > p {
+    font-size: 15px;
+  }
+  .footer {
+    padding: 8vw 0;
+  }
+  .catalog-hero {
+    min-height: 120vw;
+    flex-direction: column;
+    justify-content: end;
+    align-items: start;
+    gap: 10vw;
+  }
+  .catalog-hero h1 {
+    width: 100%;
+    font-size: 7.9vw;
+    hyphens: manual;
+  }
+  .catalog .service-item {
+    grid-template-columns: 2em 1fr;
+  }
+  .catalog .project-card:nth-child(even) {
+    transform: none;
+  }
+}

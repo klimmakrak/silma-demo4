@@ -1,0 +1,297 @@
+/* The introduction and the accordion share the same horizontal rhythm. */
+.collab {
+  padding-block: 19vw 14vw;
+}
+.collab-inner {
+  display: grid;
+  grid-template-columns: 60% 36%;
+  gap: 2.6vw 4%;
+  align-items: start;
+}
+.collab-inner .section-label {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.collab-inner h2 {
+  font-size: 6.25vw;
+  letter-spacing: -0.062em;
+  line-height: 1.09;
+}
+.collab-inner h2 em {
+  display: inline-block;
+  padding: 0 0.24em 0.1em;
+  margin: 0.04em 0 0 -0.2em;
+  line-height: 1.08;
+}
+.scope p {
+  font-size: clamp(19px, 1.68vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.34;
+  margin: 0.32em 0 1.55em;
+  max-width: 25em;
+}
+.scope a {
+  display: inline-flex;
+  gap: 1em;
+  align-items: center;
+  font-size: clamp(16px, 1.28vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.scope .round-arrow {
+  width: clamp(54px, 4.6vw, 88px);
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--ink);
+  color: white;
+  line-height: 1;
+  transition: transform 0.55s var(--curve);
+}
+.scope a:is(:hover, :focus-visible) .round-arrow {
+  transform: translateY(5px) scale(1.08);
+}
+.collab-inner .section-label,
+.services > .section-label,
+.documents > .section-label,
+.about > .section-label {
+  font-size: clamp(11px, 0.88vw, 16px);
+  height: clamp(29px, 2.26vw, 42px);
+}
+.services {
+  padding-bottom: 6vw;
+}
+.services .section-main h2 {
+  font-size: 5.35vw;
+  text-indent: max(15.4vw, 175px);
+}
+.service-intro {
+  margin: 3.6vw 0 5vw;
+  grid-template-columns: 46% auto;
+}
+.service-intro p {
+  font-size: clamp(19px, 1.64vw, 31px);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  max-width: 18em;
+  margin: 0;
+  color: #cececf;
+}
+.service-intro a {
+  width: 10vw;
+}
+.service-item {
+  --index-width: clamp(54px, 6vw, 110px);
+  position: relative;
+}
+.services .service-item {
+  border-color: #ffffff40;
+}
+.services .service-item summary {
+  grid-template-columns: var(--index-width) minmax(0, 1fr) auto;
+  gap: 0;
+  padding: clamp(24px, 2.4vw, 55px) 0;
+}
+.service-item .item-number {
+  font-size: clamp(15px, 1.2vw, 24px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.services .item-number {
+  color: #bababc;
+}
+.services .service-item h3 {
+  font-size: clamp(28px, 3.32vw, 74px);
+  line-height: 1.08;
+  letter-spacing: -0.048em;
+}
+.services .service-item summary:after {
+  content: "";
+  width: clamp(40px, 3.8vw, 78px);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff68;
+  border-radius: 50%;
+  color: var(--accent);
+  background:
+    linear-gradient(currentColor, currentColor) center/40% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) center/1.5px 40% no-repeat;
+  transition:
+    transform 0.5s var(--curve),
+    background-color 0.35s,
+    color 0.35s;
+}
+.services .service-item[open] summary:after {
+  color: var(--ink);
+  background-color: var(--accent);
+}
+.services .service-item[open] h3 {
+  color: var(--accent);
+}
+.services .service-item p,
+.catalog .service-item p {
+  font-size: clamp(18px, 1.55vw, 30px);
+  max-width: 38em;
+  letter-spacing: -0.024em;
+  line-height: 1.45;
+}
+.services .service-item p {
+  margin: 0 10% 2em var(--index-width);
+  color: #d4d4d6;
+}
+.services .detail,
+.catalog .detail {
+  font-size: clamp(17px, 1.4vw, 26px);
+  padding: 0.9em 1.45em;
+}
+.catalog.offer .catalog-hero {
+  min-height: max(40vw, 60svh);
+  padding-bottom: 5vw;
+}
+.catalog.offer .catalog-hero h1 {
+  font-size: 7.25vw;
+  letter-spacing: -0.05em;
+}
+.offer #list {
+  padding-block: 6vw 9vw;
+}
+.catalog.offer .service-item {
+  grid-template-columns: 6% 42% 1fr;
+  gap: 1vw;
+  padding: 3.6vw 0;
+}
+.catalog.offer .service-item h3 {
+  font-size: clamp(26px, 3.12vw, 64px);
+  letter-spacing: -0.05em;
+  max-width: 12em;
+}
+.offer .item-number {
+  margin-top: 0.4em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scope.shown p,
+  .scope.shown a,
+  .service-item.shown h3,
+  .service-item.shown .item-number,
+  .catalog .service-item.shown p {
+    animation: service-rise 0.85s var(--out) backwards;
+  }
+  .scope.shown a,
+  .catalog .service-item.shown p {
+    animation-delay: 0.14s;
+  }
+  .service-item.shown h3 {
+    animation-delay: 0.065s;
+  }
+  .service-item.shown summary:after {
+    animation: grow 0.62s 0.16s var(--curve) backwards;
+  }
+  .service-item[open] p {
+    animation: service-rise 0.54s 0.05s var(--out) backwards;
+  }
+  @keyframes service-rise {
+    from {
+      translate: 0 0.72em;
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      translate: 0;
+      clip-path: inset(-6%);
+    }
+  }
+  .services .service-item h3 {
+    transition:
+      color 0.36s,
+      transform 0.55s var(--curve);
+  }
+  @media (hover: hover) {
+    .services summary:hover h3 {
+      transform: translateX(0.2em);
+      color: var(--accent);
+    }
+    .services summary:hover:after {
+      border-color: var(--accent);
+    }
+  }
+}
+@media (max-width: 767.98px) {
+  .hero .hero-scroll {
+    display: grid;
+    bottom: 4vw;
+    left: auto;
+    right: var(--pad);
+    width: 46px;
+    height: 46px;
+  }
+  .collab {
+    padding-block: 27vw 23vw;
+  }
+  .collab-inner {
+    display: block;
+  }
+  .collab-inner h2 {
+    font-size: 9.95vw;
+    margin: 7vw 0;
+  }
+  .scope p {
+    font-size: clamp(18px, 4.9vw, 25px);
+  }
+  .services .section-main h2 {
+    font-size: 8.6vw;
+    text-indent: 0;
+  }
+  .service-intro {
+    grid-template-columns: 1fr 18vw;
+    gap: 4vw;
+    margin: 9vw 0 12vw;
+  }
+  .service-intro p {
+    font-size: clamp(17px, 4.65vw, 22px);
+  }
+  .service-intro a {
+    width: 100%;
+  }
+  .service-item {
+    --index-width: 8.5vw;
+  }
+  .services .service-item h3 {
+    font-size: clamp(19px, 5.55vw, 36px);
+    padding-right: 2vw;
+    hyphens: auto;
+  }
+  .services .service-item summary:after {
+    width: 9vw;
+  }
+  .service-item .item-number {
+    font-size: 14px;
+  }
+  .services .service-item p,
+  .catalog .service-item p {
+    font-size: clamp(17px, 4.4vw, 23px);
+    margin-right: 0;
+  }
+  .catalog.offer .catalog-hero {
+    min-height: max(88vw, 48svh);
+    padding-bottom: 10vw;
+  }
+  .catalog.offer .catalog-hero h1 {
+    font-size: 9.5vw;
+    width: 100%;
+  }
+  .catalog.offer .service-item {
+    grid-template-columns: var(--index-width) minmax(0, 1fr);
+    gap: 4vw 0;
+    padding: 9vw 0;
+  }
+  .catalog.offer .service-item h3 {
+    font-size: 7vw;
+  }
+  .catalog.offer .service-item p {
+    grid-column: 2;
+  }
+  .services {
+    padding-bottom: 12vw;
+  }
+}
+/* Keep controls reachable in tab order before their first intersection. */
+:is(.service-item, .scope).reveal-ready:not(.shown) {
+  visibility: visible;
+}

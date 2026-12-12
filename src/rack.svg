@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360">
+<defs>
+ <linearGradient id="case"><stop stop-color="#274960"/><stop offset=".045" stop-color="#cedeeb"/><stop offset=".16" stop-color="#b0c7d7"/><stop offset=".48" stop-color="#8aa9bd"/><stop offset=".55" stop-color="#4c7088"/><stop offset=".9" stop-color="#223a4e"/><stop offset="1" stop-color="#7998af"/></linearGradient>
+ <linearGradient id="top" x2=".85" y2=".65"><stop stop-color="#8aa9bd"/><stop offset=".58" stop-color="#e5e9ec"/><stop offset="1" stop-color="#9ab5c7"/></linearGradient>
+ <linearGradient id="socket" x2="0" y2="1"><stop stop-color="#171b24"/><stop offset="1" stop-color="#46677a"/></linearGradient>
+ <linearGradient id="lamp" x2="1" y2=".5"><stop stop-color="#eef4f7"/><stop offset=".6" stop-color="#b3c9d8"/><stop offset="1" stop-color="#6289a5"/></linearGradient>
+ <g id="unit">
+ <path fill="url(#case)" d="M34 77V122Q34 134 49 140L158 183Q179 191 202 183L311 140Q326 134 326 122V77Z"/>
+ <path fill="url(#top)" stroke="#d9e7f0" stroke-width="1.5" d="M49 63L158 20Q180 12 202 20L311 63Q341 76 311 89L202 132Q180 140 158 132L49 89Q19 76 49 63Z"/>
+ <g transform="translate(53 104) skewY(21)"><rect width="104" height="26" rx="10" fill="url(#socket)"/><circle fill="url(#lamp)" cx="14" cy="13" r="7"/><path stroke="#a0b9cb" stroke-width="4" stroke-linecap="round" d="M36 13H90"/></g>
+ <g transform="translate(210 142) skewY(-21)"><path stroke="#274960" stroke-width="6" stroke-linecap="round" d="M0 0V20M11 0V20M22 0V20M33 0V20M44 0V20M55 0V20M66 0V20M77 0V20M88 0V20"/></g>
+ </g>
+</defs>
+<use href="#unit" y="153"/><use href="#unit" y="79"/><use href="#unit" y="5"/>
+</svg>
